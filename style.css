@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:20px 20px ca
 /* fade in */
 .fi{opacity:0;transform:translate(var(--x,0),var(--y,30px));transition:opacity .8s cubic-bezier(.25,.1,.25,1) var(--d,0s),transform .8s cubic-bezier(.25,.1,.25,1) var(--d,0s)}.fi.in{opacity:1;transform:none}
 /* phones */
-@media(max-width:640px){
+@media(max-width:240px){
  :root{--tw:280px;--th:180px;--rad:32px}
  .hbar p{max-width:150px}.pos{bottom:auto;top:52%;margin-top:-125px;width:250px}
  .hero h1{margin-top:32px}.nav a{padding:0 11px;font-size:.82rem}
