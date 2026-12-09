@@ -33,3 +33,30 @@ if(!touch&&!reduce){
  var m=$("#mag"),pad=150,st=3;addEventListener("mousemove",function(e){var r=m.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,inside=Math.abs(dx)<r.width/2+pad&&Math.abs(dy)<r.height/2+pad;
   m.style.transition=inside?"transform .3s ease-out":"transform .6s ease-in-out";m.style.transform=inside?"translate3d("+dx/st+"px,"+dy/st+"px,0)":"translate3d(0,0,0)"})}
 })();
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+
+  themeToggle.textContent =
+    theme === "dark" ? "☀️" : "🌙";
+
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark"
+      ? "Switch to light mode"
+      : "Switch to dark mode"
+  );
+
+  localStorage.setItem("portfolio-theme", theme);
+}
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+setTheme(savedTheme || "dark");
+
+themeToggle.addEventListener("click", () => {
+  const currentTheme =
+    document.documentElement.dataset.theme;
+
+  setTheme(currentTheme === "dark" ? "light" : "dark");
+});
