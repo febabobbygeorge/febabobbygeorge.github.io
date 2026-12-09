@@ -20,3 +20,5 @@ Files:
 - logo.svg     Supplied logo
 
 The original page sections and copy have been retained. The hero portrait has been moved to the right side and given a circular, softly animated accent halo. Hovering over the portrait gently zooms the image in place; it no longer moves with the pointer.
+
+Background animation: ribbon.js renders the animated blue WebGL2 ribbon field behind the page. It responds subtly to pointer movement and scrolling, and adapts its palette to the active light/dark theme. Browsers without WebGL2 fall back to the normal CSS background.
