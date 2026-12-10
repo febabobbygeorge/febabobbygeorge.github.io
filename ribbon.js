@@ -26,7 +26,7 @@ function draw(now){if(!run)return;requestAnimationFrame(draw);if(touch&&now-last
  var dpr=Math.min(devicePixelRatio||1,touch?1.25:2),cw=innerWidth,ch=innerHeight,bw=Math.round(cw*dpr),bh=Math.round(ch*dpr);
  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}
  size(Math.max(1,Math.round(bw/2)),Math.max(1,Math.round(bh/2)));
- var tgt=T[root.dataset.theme==="light"?"light":"dark"],k0=1-Math.exp(-dt*4);["bg","c1","c2"].forEach(function(n){for(var i=0;i<3;i++)cur[n][i]+=(tgt[n][i]-cur[n][i])*(k0||1)});
+ var tgt=T[root.dataset.theme==="light"?"light":"dark"],k0=1-Math.exp(-dt*3);["bg","c1","c2"].forEach(function(n){for(var i=0;i<3;i++)cur[n][i]+=(tgt[n][i]-cur[n][i])*(k0||1)});
  var pr=P.inside?1:0;if(pr&&on<.02){mx=P.x;my=P.y}on+=(pr-on)*(1-Math.exp(-dt*5));var k=1-Math.exp(-dt*16),nx=mx+(P.x-mx)*k,ny=my+(P.y-my)*k;
  if(dt>0){var kv=1-Math.exp(-dt*8);vx+=((nx-mx)/dt-vx)*kv;vy+=((ny-my)/dt-vy)*kv}mx=nx;my=ny;var vl=Math.hypot(vx,vy)/ch,vc=vl>3?3/vl:1;
  var lum=.2126*cur.bg[0]+.7152*cur.bg[1]+.0722*cur.bg[2];
